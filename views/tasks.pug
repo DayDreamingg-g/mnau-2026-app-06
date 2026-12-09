@@ -1,0 +1,17 @@
+extends layout
+block content
+  h1 Список справ
+  ul
+    each task in tasks
+      li
+        if task.completed
+          s= task.title
+        else
+          span= task.title
+  form#taskForm
+    label(for="title") Нова справа
+    input#title(name="title")
+    button Додати
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css")
+  script(src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js")
+  script(src="/main.js")
